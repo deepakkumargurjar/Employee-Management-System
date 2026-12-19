@@ -1,0 +1,30 @@
+
+# Environment variables
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build files
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Private employee files
+server/public/uploads/*
+server/public/salary-slips/*
+
+# Editor settings
+.vscode/
+
+# System files
+.DS_Store
+Thumbs.db
