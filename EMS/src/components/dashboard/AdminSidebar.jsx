@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { NavLink } from "react-router-dom";
 import {
@@ -12,6 +11,7 @@ import {
   FaBars,
   FaTimes,
   FaComments,
+  FaUserTie,
 } from "react-icons/fa";
 
 const AdminSidebar = () => {
@@ -20,6 +20,7 @@ const AdminSidebar = () => {
   const links = [
     { to: "/admin-dashboard", label: "Dashboard", icon: <FaTachometerAlt />, end: true },
     { to: "/admin-dashboard/employees", label: "Employees", icon: <FaUsers /> },
+    { to: "/admin-dashboard/add-hr", label: "Add HR", icon: <FaUserTie /> },
     { to: "/admin-dashboard/departments", label: "Departments", icon: <FaBuilding /> },
     { to: "/admin-dashboard/leaves", label: "Leave", icon: <FaCalendarAlt /> },
     { to: "/admin-dashboard/attendance", label: "Attendance", icon: <FaClipboardCheck /> },

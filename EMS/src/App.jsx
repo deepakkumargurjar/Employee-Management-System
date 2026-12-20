@@ -1,4 +1,3 @@
-
 import {
   BrowserRouter,
   Routes,
@@ -33,6 +32,7 @@ import HRDepartments from "./components/HRDashboard/Departments";
 import HRAttendance from "./components/HRDashboard/Attendance";
 import HRLeaves from "./components/HRDashboard/Leaves";
 import HRProfile from "./components/HRDashboard/Profile";
+import AddHR from "./components/HRDashboard/AddHR";
 
 import Chat from "./components/chat/Chat";
 
@@ -54,16 +54,13 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* Login */}
         <Route path="/login" element={<Login />} />
 
-        {/* Home */}
         <Route
           path="/"
           element={<Navigate to="/login" replace />}
         />
 
-        {/* Unauthorized */}
         <Route
           path="/unauthorized"
           element={
@@ -86,7 +83,6 @@ function App() {
           }
         />
 
-        {/* Admin Dashboard */}
         <Route
           path="/admin-dashboard"
           element={
@@ -107,6 +103,7 @@ function App() {
 
           <Route path="employees" element={<EmployeeList />} />
           <Route path="add-employee" element={<AddEmployee />} />
+          <Route path="add-hr" element={<AddHR />} />
           <Route path="employees/edit/:id" element={<EditEmployee />} />
           <Route path="employees/:id" element={<ViewEmployee />} />
 
@@ -117,11 +114,9 @@ function App() {
           <Route path="attendance" element={<Attendance />} />
           <Route path="attendance-report" element={<MonthlyReport />} />
 
-          {/* Admin Chat */}
           <Route path="chat" element={<Chat />} />
         </Route>
 
-        {/* HR Dashboard */}
         <Route
           path="/hr-dashboard"
           element={
@@ -142,11 +137,9 @@ function App() {
           <Route path="leaves" element={<HRLeaves />} />
           <Route path="profile" element={<HRProfile />} />
 
-          {/* HR Chat */}
           <Route path="chat" element={<Chat />} />
         </Route>
 
-        {/* Employee Dashboard */}
         <Route
           path="/employee-dashboard"
           element={
@@ -168,11 +161,9 @@ function App() {
           <Route path="salary/:id" element={<ViewSalary />} />
           <Route path="setting" element={<Setting />} />
 
-          {/* Employee Chat */}
           <Route path="chat" element={<Chat />} />
         </Route>
 
-        {/* Invalid URL */}
         <Route
           path="*"
           element={<Navigate to="/login" replace />}
