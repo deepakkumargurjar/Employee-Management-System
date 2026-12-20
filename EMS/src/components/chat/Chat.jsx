@@ -95,7 +95,6 @@ const Chat = () => {
   const [typingUserId, setTypingUserId] = useState(null);
   const [groupTypingUsers, setGroupTypingUsers] = useState([]);
 
-  const messagesEndRef = useRef(null);
   const messagesContainerRef = useRef(null);
   const selectedUserRef = useRef(null);
   const selectedGroupRef = useRef(null);
@@ -146,9 +145,7 @@ const Chat = () => {
     const isCreator =
       getId(group.createdBy) === currentUserId;
 
-    const isAdmin = currentRole === "admin";
-
-    return isCreator || isAdmin;
+    return isCreator || currentRole === "admin";
   };
 
   const handlePermissionChange = async (permission, value) => {
@@ -242,10 +239,7 @@ const Chat = () => {
           previous.filter((group) => getId(group) !== groupId)
         );
 
-        if (getId(selectedGroupRef.current) === groupId) {
-          selectedGroupRef.current = null;
-        }
-
+        selectedGroupRef.current = null;
         selectedUserRef.current = null;
 
         setSelectedGroup(null);
@@ -287,9 +281,7 @@ const Chat = () => {
       (item) => getId(item) === id
     );
 
-    if (groupMember) {
-      return groupMember.name || "Member";
-    }
+    if (groupMember) return groupMember.name || "Member";
 
     return "Someone";
   };
@@ -439,9 +431,7 @@ const Chat = () => {
     const handleUserTyping = ({ userId }) => {
       const incomingId = String(userId);
 
-      if (incomingId !== getId(selectedUserRef.current)) {
-        return;
-      }
+      if (incomingId !== getId(selectedUserRef.current)) return;
 
       setTypingUserId(incomingId);
 
@@ -456,9 +446,7 @@ const Chat = () => {
     };
 
     const handleUserStopTyping = ({ userId }) => {
-      if (
-        String(userId) === getId(selectedUserRef.current)
-      ) {
+      if (String(userId) === getId(selectedUserRef.current)) {
         if (incomingTypingTimeoutRef.current) {
           clearTimeout(incomingTypingTimeoutRef.current);
           incomingTypingTimeoutRef.current = null;
@@ -469,9 +457,7 @@ const Chat = () => {
     };
 
     const handleGroupUserTyping = ({ userId, groupId }) => {
-      if (
-        String(groupId) !== getId(selectedGroupRef.current)
-      ) {
+      if (String(groupId) !== getId(selectedGroupRef.current)) {
         return;
       }
 
@@ -485,9 +471,7 @@ const Chat = () => {
     };
 
     const handleGroupUserStopTyping = ({ userId, groupId }) => {
-      if (
-        String(groupId) !== getId(selectedGroupRef.current)
-      ) {
+      if (String(groupId) !== getId(selectedGroupRef.current)) {
         return;
       }
 
@@ -522,9 +506,7 @@ const Chat = () => {
 
     setUsers((previous) => {
       const updatedUsers = previous.map((chatUser) => {
-        if (getId(chatUser) !== partnerId) {
-          return chatUser;
-        }
+        if (getId(chatUser) !== partnerId) return chatUser;
 
         return {
           ...chatUser,
@@ -540,19 +522,14 @@ const Chat = () => {
     });
   };
 
-  const updateGroupChatList = (
-    newMessage,
-    incrementUnread = false
-  ) => {
+  const updateGroupChatList = (newMessage, incrementUnread = false) => {
     const groupId = getId(newMessage.group);
 
     if (!groupId) return;
 
     setGroups((previous) => {
       const updatedGroups = previous.map((group) => {
-        if (getId(group) !== groupId) {
-          return group;
-        }
+        if (getId(group) !== groupId) return group;
 
         return {
           ...group,
@@ -601,11 +578,7 @@ const Chat = () => {
         { headers }
       );
 
-      if (
-        getId(selectedUserRef.current) !== getId(selected)
-      ) {
-        return;
-      }
+      if (getId(selectedUserRef.current) !== getId(selected)) return;
 
       setMessages(response.data.messages || []);
 
@@ -625,9 +598,7 @@ const Chat = () => {
     } catch (error) {
       setError("Unable to load messages.");
     } finally {
-      if (
-        getId(selectedUserRef.current) === getId(selected)
-      ) {
+      if (getId(selectedUserRef.current) === getId(selected)) {
         setLoading(false);
       }
     }
@@ -666,11 +637,7 @@ const Chat = () => {
         { headers }
       );
 
-      if (
-        getId(selectedGroupRef.current) !== getId(group)
-      ) {
-        return;
-      }
+      if (getId(selectedGroupRef.current) !== getId(group)) return;
 
       setMessages(response.data.messages || []);
 
@@ -704,9 +671,7 @@ const Chat = () => {
     } catch (error) {
       setError("Unable to load group messages.");
     } finally {
-      if (
-        getId(selectedGroupRef.current) === getId(group)
-      ) {
+      if (getId(selectedGroupRef.current) === getId(group)) {
         setLoading(false);
       }
     }
@@ -721,10 +686,8 @@ const Chat = () => {
       const selectedId = getId(selectedUserRef.current);
 
       const belongsToSelectedChat =
-        (senderId === selectedId &&
-          receiverId === currentUserId) ||
-        (receiverId === selectedId &&
-          senderId === currentUserId);
+        (senderId === selectedId && receiverId === currentUserId) ||
+        (receiverId === selectedId && senderId === currentUserId);
 
       const isIncoming = senderId !== currentUserId;
 
@@ -735,11 +698,7 @@ const Chat = () => {
 
       if (belongsToSelectedChat) {
         setMessages((previous) => {
-          if (
-            previous.some(
-              (item) => getId(item) === getId(newMessage)
-            )
-          ) {
+          if (previous.some((item) => getId(item) === getId(newMessage))) {
             return previous;
           }
 
@@ -748,11 +707,7 @@ const Chat = () => {
 
         if (isIncoming) {
           axios
-            .put(
-              `${API_URL}/chat/read/${senderId}`,
-              {},
-              { headers }
-            )
+            .put(`${API_URL}/chat/read/${senderId}`, {}, { headers })
             .then(() => {
               setUsers((previous) =>
                 previous.map((chatUser) =>
@@ -795,11 +750,7 @@ const Chat = () => {
       if (!belongsToSelectedGroup) return;
 
       setMessages((previous) => {
-        if (
-          previous.some(
-            (item) => getId(item) === getId(newMessage)
-          )
-        ) {
+        if (previous.some((item) => getId(item) === getId(newMessage))) {
           return previous;
         }
 
@@ -826,23 +777,15 @@ const Chat = () => {
       }
     };
 
-    socket.on(
-      "receive_group_message",
-      handleReceiveGroupMessage
-    );
+    socket.on("receive_group_message", handleReceiveGroupMessage);
 
     return () => {
-      socket.off(
-        "receive_group_message",
-        handleReceiveGroupMessage
-      );
+      socket.off("receive_group_message", handleReceiveGroupMessage);
     };
   }, [socket, currentUserId]);
 
   useEffect(() => {
-    if (!socket || !connected || !selectedGroupRef.current) {
-      return;
-    }
+    if (!socket || !connected || !selectedGroupRef.current) return;
 
     socket.emit("join_group", {
       groupId: getId(selectedGroupRef.current),
@@ -883,11 +826,7 @@ const Chat = () => {
             const savedMessage = response.data;
 
             setMessages((previous) => {
-              if (
-                previous.some(
-                  (item) => getId(item) === getId(savedMessage)
-                )
-              ) {
+              if (previous.some((item) => getId(item) === getId(savedMessage))) {
                 return previous;
               }
 
@@ -897,9 +836,7 @@ const Chat = () => {
             updateUserChatList(savedMessage, false);
             setMessage("");
           } else {
-            setError(
-              response?.message || "Failed to send message."
-            );
+            setError(response?.message || "Failed to send message.");
           }
         }
       );
@@ -915,11 +852,7 @@ const Chat = () => {
             const savedMessage = response.data;
 
             setMessages((previous) => {
-              if (
-                previous.some(
-                  (item) => getId(item) === getId(savedMessage)
-                )
-              ) {
+              if (previous.some((item) => getId(item) === getId(savedMessage))) {
                 return previous;
               }
 
@@ -929,9 +862,7 @@ const Chat = () => {
             updateGroupChatList(savedMessage, false);
             setMessage("");
           } else {
-            setError(
-              response?.message || "Failed to send group message."
-            );
+            setError(response?.message || "Failed to send group message.");
           }
         }
       );
@@ -971,9 +902,7 @@ const Chat = () => {
       setGroups((previous) =>
         sortGroups([
           newGroup,
-          ...previous.filter(
-            (item) => getId(item) !== getId(newGroup)
-          ),
+          ...previous.filter((item) => getId(item) !== getId(newGroup)),
         ])
       );
 
@@ -987,8 +916,7 @@ const Chat = () => {
       fetchGroupMessages(newGroup);
     } catch (error) {
       setError(
-        error.response?.data?.message ||
-          "Failed to create the group."
+        error.response?.data?.message || "Failed to create the group."
       );
     } finally {
       setCreatingGroup(false);
@@ -1033,9 +961,7 @@ const Chat = () => {
 
       const response = await axios.put(
         `${API_URL}/chat/groups/${getId(selectedGroup)}/members`,
-        {
-          members: newMembers,
-        },
+        { members: newMembers },
         { headers }
       );
 
@@ -1043,9 +969,7 @@ const Chat = () => {
 
       setGroups((previous) =>
         previous.map((group) =>
-          getId(group) === getId(updatedGroup)
-            ? updatedGroup
-            : group
+          getId(group) === getId(updatedGroup) ? updatedGroup : group
         )
       );
 
@@ -1056,10 +980,7 @@ const Chat = () => {
       setNewMembers([]);
       setError("");
     } catch (error) {
-      setError(
-        error.response?.data?.message ||
-          "Failed to add members."
-      );
+      setError(error.response?.data?.message || "Failed to add members.");
     } finally {
       setAddingMembers(false);
     }
@@ -1094,9 +1015,7 @@ const Chat = () => {
 
       setGroups((previous) =>
         previous.map((group) =>
-          getId(group) === getId(updatedGroup)
-            ? updatedGroup
-            : group
+          getId(group) === getId(updatedGroup) ? updatedGroup : group
         )
       );
 
@@ -1104,8 +1023,7 @@ const Chat = () => {
       selectedGroupRef.current = updatedGroup;
     } catch (error) {
       setError(
-        error.response?.data?.message ||
-          "Failed to remove the member."
+        error.response?.data?.message || "Failed to remove the member."
       );
     } finally {
       setRemovingMemberId(null);
@@ -1174,15 +1092,15 @@ const Chat = () => {
     getId(selectedGroup.createdBy) === currentUserId;
 
   return (
-    <div className="h-[calc(100vh-100px)] min-h-[500px] bg-white rounded-xl shadow-md overflow-hidden flex border border-gray-200">
+    <div className="h-[calc(100dvh-100px)] min-h-[420px] min-w-0 bg-white rounded-xl shadow-md overflow-hidden flex border border-gray-200">
       <div
-        className={`w-full sm:w-80 border-r border-gray-200 flex flex-col ${
+        className={`w-full lg:w-80 lg:shrink-0 border-r border-gray-200 flex flex-col min-w-0 ${
           selectedUser || selectedGroup
-            ? "hidden sm:flex"
+            ? "hidden lg:flex"
             : "flex"
         }`}
       >
-        <div className="p-5 bg-teal-600 text-white">
+        <div className="p-4 md:p-5 bg-teal-600 text-white">
           <h2 className="text-xl font-bold flex items-center gap-2">
             <FaComments /> Messages
           </h2>
@@ -1206,14 +1124,14 @@ const Chat = () => {
 
         <div className="px-3 pb-3">
           <div className="flex items-center gap-2 bg-gray-100 rounded-lg px-3">
-            <FaSearch className="text-gray-400" />
+            <FaSearch className="text-gray-400 shrink-0" />
 
             <input
               type="text"
               placeholder="Search people or groups..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full py-3 bg-transparent outline-none text-sm"
+              className="w-full min-w-0 py-3 bg-transparent outline-none text-sm"
             />
           </div>
         </div>
@@ -1244,7 +1162,7 @@ const Chat = () => {
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto">
+        <div className="flex-1 overflow-y-auto min-h-0">
           {activeTab === "people" ? (
             filteredUsers.length === 0 ? (
               <p className="text-center text-gray-500 p-5">
@@ -1344,23 +1262,23 @@ const Chat = () => {
         className={`flex-1 flex-col min-w-0 ${
           selectedUser || selectedGroup
             ? "flex"
-            : "hidden sm:flex"
+            : "hidden lg:flex"
         }`}
       >
         {selectedUser || selectedGroup ? (
           <>
-            <div className="p-4 border-b border-gray-200 flex items-center gap-3">
+            <div className="p-3 md:p-4 border-b border-gray-200 flex items-center gap-2 md:gap-3 min-w-0">
               <button
                 type="button"
                 onClick={closeConversation}
-                className="sm:hidden text-gray-500 text-lg"
+                className="lg:hidden shrink-0 text-gray-500 text-xl px-2 py-1"
               >
                 ←
               </button>
 
               {selectedGroup ? (
                 <>
-                  <div className="w-10 h-10 rounded-full bg-teal-100 flex items-center justify-center text-teal-700 text-xl">
+                  <div className="w-10 h-10 shrink-0 rounded-full bg-teal-100 flex items-center justify-center text-teal-700 text-xl">
                     <FaUsers />
                   </div>
 
@@ -1374,7 +1292,7 @@ const Chat = () => {
                     </p>
 
                     {groupTypingUsers.length > 0 && (
-                      <p className="text-xs text-teal-600 font-medium mt-1">
+                      <p className="text-xs text-teal-600 font-medium mt-1 truncate">
                         {groupTypingUsers
                           .map((id) => getTypingUserName(id))
                           .join(", ")}{" "}
@@ -1386,7 +1304,7 @@ const Chat = () => {
                     )}
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1 md:gap-2 shrink-0">
                     <button
                       type="button"
                       onClick={() => {
@@ -1394,9 +1312,9 @@ const Chat = () => {
                         setShowGroupMembers(true);
                       }}
                       title="View Group Members"
-                      className="w-10 h-10 flex items-center justify-center rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700"
+                      className="w-9 h-9 md:w-10 md:h-10 flex items-center justify-center rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700"
                     >
-                      <FaUsers className="text-lg" />
+                      <FaUsers />
                     </button>
 
                     {canAddMembers(selectedGroup) && (
@@ -1404,9 +1322,9 @@ const Chat = () => {
                         type="button"
                         onClick={openAddMembers}
                         title="Add Members"
-                        className="w-10 h-10 flex items-center justify-center rounded-lg bg-teal-600 hover:bg-teal-700 text-white"
+                        className="w-9 h-9 md:w-10 md:h-10 flex items-center justify-center rounded-lg bg-teal-600 hover:bg-teal-700 text-white"
                       >
-                        <FaUserPlus className="text-lg" />
+                        <FaUserPlus />
                       </button>
                     )}
 
@@ -1416,12 +1334,12 @@ const Chat = () => {
                         onClick={handleDeleteGroup}
                         disabled={deletingGroup}
                         title="Delete Group"
-                        className="w-10 h-10 flex items-center justify-center rounded-lg bg-red-50 hover:bg-red-100 text-red-600 disabled:opacity-50"
+                        className="w-9 h-9 md:w-10 md:h-10 flex items-center justify-center rounded-lg bg-red-50 hover:bg-red-100 text-red-600 disabled:opacity-50"
                       >
                         {deletingGroup ? (
                           <span className="text-xs">...</span>
                         ) : (
-                          <FaTrash className="text-lg" />
+                          <FaTrash />
                         )}
                       </button>
                     )}
@@ -1429,7 +1347,7 @@ const Chat = () => {
                 </>
               ) : (
                 <>
-                  <div className="relative flex-shrink-0">
+                  <div className="relative shrink-0">
                     <img
                       src={getProfileImage(selectedUser.profileImage)}
                       onError={handleProfileImageError}
@@ -1446,8 +1364,8 @@ const Chat = () => {
                     />
                   </div>
 
-                  <div>
-                    <h3 className="font-bold text-gray-800">
+                  <div className="min-w-0">
+                    <h3 className="font-bold text-gray-800 truncate">
                       {selectedUser.name}
                     </h3>
 
@@ -1475,7 +1393,7 @@ const Chat = () => {
 
             <div
               ref={messagesContainerRef}
-              className="flex-1 overflow-y-auto p-4 bg-gray-50"
+              className="flex-1 min-h-0 overflow-y-auto p-3 md:p-4 bg-gray-50"
             >
               {loading ? (
                 <p className="text-center text-gray-500">
@@ -1502,7 +1420,7 @@ const Chat = () => {
                       }`}
                     >
                       <div
-                        className={`max-w-[80%] sm:max-w-[65%] px-4 py-2 rounded-xl shadow-sm ${
+                        className={`max-w-[85%] lg:max-w-[65%] px-3 md:px-4 py-2 rounded-xl shadow-sm break-words ${
                           isMine
                             ? "bg-teal-600 text-white rounded-br-none"
                             : "bg-white text-gray-800 rounded-bl-none"
@@ -1514,7 +1432,7 @@ const Chat = () => {
                           </p>
                         )}
 
-                        <p className="break-words">
+                        <p className="break-words whitespace-pre-wrap">
                           {item.message}
                         </p>
 
@@ -1538,19 +1456,17 @@ const Chat = () => {
                   );
                 })
               )}
-
-              <div ref={messagesEndRef} />
             </div>
 
             {error && (
-              <p className="text-red-500 text-sm px-4 py-2">
+              <p className="text-red-500 text-sm px-3 md:px-4 py-2">
                 {error}
               </p>
             )}
 
             <form
               onSubmit={handleSendMessage}
-              className="p-3 border-t border-gray-200 flex gap-2"
+              className="p-2 md:p-3 border-t border-gray-200 flex gap-2 shrink-0"
             >
               <input
                 type="text"
@@ -1563,20 +1479,20 @@ const Chat = () => {
                 onChange={(e) =>
                   handleMessageChange(e.target.value)
                 }
-                className="flex-1 bg-gray-100 rounded-lg px-4 py-3 outline-none"
+                className="flex-1 min-w-0 bg-gray-100 rounded-lg px-3 md:px-4 py-3 outline-none text-sm md:text-base"
               />
 
               <button
                 type="submit"
                 disabled={!message.trim() || !connected}
-                className="bg-teal-600 hover:bg-teal-700 disabled:opacity-50 text-white px-5 rounded-lg"
+                className="shrink-0 bg-teal-600 hover:bg-teal-700 disabled:opacity-50 text-white px-4 md:px-5 rounded-lg"
               >
                 <FaPaperPlane />
               </button>
             </form>
           </>
         ) : (
-          <div className="flex-1 flex flex-col items-center justify-center text-gray-400">
+          <div className="flex-1 flex flex-col items-center justify-center text-gray-400 p-4 text-center">
             <FaComments className="text-7xl mb-4" />
 
             <h2 className="text-xl font-semibold">
@@ -1591,9 +1507,9 @@ const Chat = () => {
       </div>
 
       {showCreateGroup && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div className="bg-white w-full max-w-md rounded-xl shadow-xl overflow-hidden">
-            <div className="flex items-center justify-between p-5 bg-teal-600 text-white">
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-3 md:p-4">
+          <div className="bg-white w-full max-w-md max-h-[90dvh] rounded-xl shadow-xl overflow-y-auto">
+            <div className="flex items-center justify-between p-4 md:p-5 bg-teal-600 text-white sticky top-0">
               <h2 className="text-lg font-bold flex items-center gap-2">
                 <FaUsers /> Create New Group
               </h2>
@@ -1610,7 +1526,7 @@ const Chat = () => {
               </button>
             </div>
 
-            <form onSubmit={handleCreateGroup} className="p-5">
+            <form onSubmit={handleCreateGroup} className="p-4 md:p-5">
               <label className="block text-sm font-semibold text-gray-700 mb-2">
                 Group Name
               </label>
@@ -1640,12 +1556,8 @@ const Chat = () => {
                     >
                       <input
                         type="checkbox"
-                        checked={selectedMembers.includes(
-                          getId(member)
-                        )}
-                        onChange={() =>
-                          toggleMember(getId(member))
-                        }
+                        checked={selectedMembers.includes(getId(member))}
+                        onChange={() => toggleMember(getId(member))}
                         className="w-4 h-4 accent-teal-600"
                       />
 
@@ -1711,9 +1623,7 @@ const Chat = () => {
               </div>
 
               {error && (
-                <p className="text-red-500 text-sm mt-3">
-                  {error}
-                </p>
+                <p className="text-red-500 text-sm mt-3">{error}</p>
               )}
 
               <div className="flex gap-3 mt-5">
@@ -1742,9 +1652,9 @@ const Chat = () => {
       )}
 
       {showAddMembers && selectedGroup && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div className="bg-white w-full max-w-md rounded-xl shadow-xl overflow-hidden">
-            <div className="flex items-center justify-between p-5 bg-teal-600 text-white">
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-3 md:p-4">
+          <div className="bg-white w-full max-w-md max-h-[90dvh] rounded-xl shadow-xl overflow-y-auto">
+            <div className="flex items-center justify-between p-4 md:p-5 bg-teal-600 text-white sticky top-0">
               <h2 className="text-lg font-bold flex items-center gap-2">
                 <FaUserPlus /> Add Group Members
               </h2>
@@ -1761,7 +1671,7 @@ const Chat = () => {
               </button>
             </div>
 
-            <form onSubmit={handleAddMembers} className="p-5">
+            <form onSubmit={handleAddMembers} className="p-4 md:p-5">
               <p className="text-sm text-gray-600 mb-3">
                 Select users to add to {selectedGroup.groupName}.
               </p>
@@ -1779,12 +1689,8 @@ const Chat = () => {
                     >
                       <input
                         type="checkbox"
-                        checked={newMembers.includes(
-                          getId(member)
-                        )}
-                        onChange={() =>
-                          toggleNewMember(getId(member))
-                        }
+                        checked={newMembers.includes(getId(member))}
+                        onChange={() => toggleNewMember(getId(member))}
                         className="w-4 h-4 accent-teal-600"
                       />
 
@@ -1814,9 +1720,7 @@ const Chat = () => {
               </p>
 
               {error && (
-                <p className="text-red-500 text-sm mt-3">
-                  {error}
-                </p>
+                <p className="text-red-500 text-sm mt-3">{error}</p>
               )}
 
               <div className="flex gap-3 mt-5">
@@ -1833,10 +1737,7 @@ const Chat = () => {
 
                 <button
                   type="submit"
-                  disabled={
-                    addingMembers ||
-                    newMembers.length === 0
-                  }
+                  disabled={addingMembers || newMembers.length === 0}
                   className="flex-1 bg-teal-600 hover:bg-teal-700 disabled:opacity-50 text-white py-3 rounded-lg font-semibold"
                 >
                   {addingMembers ? "Adding..." : "Add Members"}
@@ -1848,9 +1749,9 @@ const Chat = () => {
       )}
 
       {showGroupMembers && selectedGroup && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div className="bg-white w-full max-w-md rounded-xl shadow-xl overflow-hidden">
-            <div className="flex items-center justify-between p-5 bg-teal-600 text-white">
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-3 md:p-4">
+          <div className="bg-white w-full max-w-md max-h-[90dvh] rounded-xl shadow-xl overflow-y-auto">
+            <div className="flex items-center justify-between p-4 md:p-5 bg-teal-600 text-white sticky top-0">
               <div>
                 <h2 className="text-lg font-bold flex items-center gap-2">
                   <FaUsers /> Group Members
@@ -2007,26 +1908,21 @@ const Chat = () => {
                         </p>
                       </div>
 
-                      {canRemoveMembers(selectedGroup) &&
-                        !isCreator && (
-                          <button
-                            type="button"
-                            onClick={() =>
-                              handleRemoveMember(member)
-                            }
-                            disabled={
-                              removingMemberId === getId(member)
-                            }
-                            title="Remove Member"
-                            className="w-9 h-9 flex items-center justify-center rounded-lg text-red-500 hover:bg-red-50 disabled:opacity-50"
-                          >
-                            {removingMemberId === getId(member) ? (
-                              <span className="text-xs">...</span>
-                            ) : (
-                              <FaUserMinus className="text-lg" />
-                            )}
-                          </button>
-                        )}
+                      {canRemoveMembers(selectedGroup) && !isCreator && (
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveMember(member)}
+                          disabled={removingMemberId === getId(member)}
+                          title="Remove Member"
+                          className="w-9 h-9 flex items-center justify-center rounded-lg text-red-500 hover:bg-red-50 disabled:opacity-50"
+                        >
+                          {removingMemberId === getId(member) ? (
+                            <span className="text-xs">...</span>
+                          ) : (
+                            <FaUserMinus className="text-lg" />
+                          )}
+                        </button>
+                      )}
                     </div>
                   );
                 })}
@@ -2040,9 +1936,7 @@ const Chat = () => {
               </div>
 
               {error && (
-                <p className="text-red-500 text-sm mt-3">
-                  {error}
-                </p>
+                <p className="text-red-500 text-sm mt-3">{error}</p>
               )}
 
               <button
@@ -2064,5 +1958,3 @@ const Chat = () => {
 };
 
 export default Chat;
-
-// File: EMS/src/components/chat/Chat.jsx
