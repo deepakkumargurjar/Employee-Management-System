@@ -1,7 +1,7 @@
-
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import { API_URL } from "../../config";
 
 const Add = () => {
   const navigate = useNavigate();
@@ -32,7 +32,7 @@ const Add = () => {
     const fetchDepartments = async () => {
       try {
         const response = await axios.get(
-          "http://localhost:5000/api/department/all",
+          `${API_URL}/department/all`,
           {
             headers: { Authorization: `Bearer ${token}` },
           }
@@ -76,7 +76,7 @@ const Add = () => {
       setLoading(true);
 
       const response = await axios.post(
-        "http://localhost:5000/api/employee/add",
+        `${API_URL}/employee/add`,
         formData,
         {
           headers: {
@@ -105,6 +105,7 @@ const Add = () => {
       <h2 className="text-2xl font-bold text-gray-800">
         Add New Employee
       </h2>
+
       <p className="text-gray-500 mt-1 mb-6">
         Enter employee information below.
       </p>
@@ -130,6 +131,7 @@ const Add = () => {
               <label className="block text-sm font-medium text-gray-700 mb-2">
                 {label}
               </label>
+
               <input
                 type={type}
                 name={name}
@@ -146,6 +148,7 @@ const Add = () => {
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Gender
             </label>
+
             <select
               name="gender"
               value={employee.gender}
@@ -164,6 +167,7 @@ const Add = () => {
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Marital Status
             </label>
+
             <select
               name="maritalStatus"
               value={employee.maritalStatus}
@@ -181,6 +185,7 @@ const Add = () => {
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Department
             </label>
+
             <select
               name="department"
               value={employee.department}
@@ -189,6 +194,7 @@ const Add = () => {
               className="w-full border border-gray-300 rounded-lg p-3"
             >
               <option value="">Select Department</option>
+
               {departments.map((department) => (
                 <option key={department._id} value={department._id}>
                   {department.dep_name}
@@ -201,6 +207,7 @@ const Add = () => {
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Profile Image
             </label>
+
             <input
               type="file"
               accept="image/*"

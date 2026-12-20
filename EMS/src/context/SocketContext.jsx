@@ -10,6 +10,9 @@ import { io } from "socket.io-client";
 
 const SocketContext = createContext(null);
 
+const SOCKET_URL =
+  import.meta.env.VITE_SOCKET_URL || "http://localhost:5000";
+
 export const SocketProvider = ({ children }) => {
   const [socket, setSocket] = useState(null);
   const [connected, setConnected] = useState(false);
@@ -23,7 +26,7 @@ export const SocketProvider = ({ children }) => {
       return;
     }
 
-    const newSocket = io("http://localhost:5000", {
+    const newSocket = io(SOCKET_URL, {
       auth: {
         token,
       },

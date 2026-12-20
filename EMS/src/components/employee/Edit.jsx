@@ -1,7 +1,7 @@
-
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate, useParams } from "react-router-dom";
+import { API_URL } from "../../config";
 
 const Edit = () => {
   const { id } = useParams();
@@ -30,8 +30,8 @@ const Edit = () => {
         };
 
         const [employeeResponse, departmentResponse] = await Promise.all([
-          axios.get(`http://localhost:5000/api/employee/${id}`, { headers }),
-          axios.get("http://localhost:5000/api/department/all", { headers }),
+          axios.get(`${API_URL}/employee/${id}`, { headers }),
+          axios.get(`${API_URL}/department/all`, { headers }),
         ]);
 
         const emp = employeeResponse.data.employee;
@@ -77,7 +77,7 @@ const Edit = () => {
       setSaving(true);
 
       const response = await axios.put(
-        `http://localhost:5000/api/employee/${id}`,
+        `${API_URL}/employee/${id}`,
         employee,
         {
           headers: {

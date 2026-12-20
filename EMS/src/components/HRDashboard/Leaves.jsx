@@ -2,7 +2,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import {
-  FaCalendarAlt,
   FaUsers,
   FaClock,
   FaCheckCircle,
@@ -10,6 +9,7 @@ import {
   FaSearch,
   FaEye,
 } from "react-icons/fa";
+import { API_URL } from "../../config";
 
 const Leaves = () => {
   const [leaves, setLeaves] = useState([]);
@@ -26,7 +26,7 @@ const Leaves = () => {
       setError("");
 
       const response = await axios.get(
-        "http://localhost:5000/api/leave",
+        `${API_URL}/leave`,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -61,7 +61,7 @@ const Leaves = () => {
       setUpdatingId(leaveId);
 
       const response = await axios.put(
-        `http://localhost:5000/api/leave/${leaveId}/status`,
+        `${API_URL}/leave/${leaveId}/status`,
         { status },
         {
           headers: {
@@ -149,7 +149,6 @@ const Leaves = () => {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
       <div>
         <h2 className="text-2xl font-bold text-gray-800">
           Leave Management
@@ -160,7 +159,6 @@ const Leaves = () => {
         </p>
       </div>
 
-      {/* Statistics */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
         <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-100 flex items-center gap-4">
           <div className="bg-blue-100 text-blue-600 p-4 rounded-xl">
@@ -215,10 +213,8 @@ const Leaves = () => {
         </div>
       </div>
 
-      {/* Leave Table */}
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4 sm:p-5">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
-          {/* Search */}
           <div className="relative w-full lg:max-w-sm">
             <FaSearch className="absolute left-3 top-4 text-gray-400" />
 
@@ -231,7 +227,6 @@ const Leaves = () => {
             />
           </div>
 
-          {/* Status Filter */}
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
@@ -365,7 +360,6 @@ const Leaves = () => {
         ) : null}
       </div>
 
-      {/* Leave Details Modal */}
       {selectedLeave && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6">

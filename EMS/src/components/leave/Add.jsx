@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/authContext";
+import { API_URL } from "../../config";
 
 const Add = () => {
   const navigate = useNavigate();
@@ -45,7 +46,7 @@ const Add = () => {
       setLoading(true);
 
       const response = await axios.post(
-        "http://localhost:5000/api/leave/add",
+        `${API_URL}/leave/add`,
         {
           ...leave,
           userId: user._id,

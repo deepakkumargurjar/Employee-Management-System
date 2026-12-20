@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { FaBuilding, FaUsers, FaSearch } from "react-icons/fa";
+import { API_URL } from "../../config";
 
 const Departments = () => {
   const [departments, setDepartments] = useState([]);
@@ -13,7 +14,7 @@ const Departments = () => {
     const fetchDepartments = async () => {
       try {
         const response = await axios.get(
-          "http://localhost:5000/api/hr/departments",
+          `${API_URL}/hr/departments`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem("token")}`,

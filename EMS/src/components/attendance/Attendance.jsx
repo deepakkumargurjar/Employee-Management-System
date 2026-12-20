@@ -1,6 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import { API_URL } from "../../config";
 
 const Attendance = () => {
   const [attendance, setAttendance] = useState([]);
@@ -16,7 +17,7 @@ const Attendance = () => {
       const token = localStorage.getItem("token");
 
       const response = await axios.get(
-        `http://localhost:5000/api/attendance/all?date=${date}`,
+        `${API_URL}/attendance/all?date=${date}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,

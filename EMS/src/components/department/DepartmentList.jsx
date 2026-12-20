@@ -1,9 +1,9 @@
-
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
 import DataTable from "react-data-table-component";
 import { columns, DepartmentButton } from "../../utlis/dipartmentHelpers";
+import { API_URL } from "../../config";
 
 const DepartmentList = () => {
   const [departments, setDepartments] = useState([]);
@@ -17,7 +17,7 @@ const DepartmentList = () => {
 
       try {
         const res = await axios.get(
-          "http://localhost:5000/api/department/all",
+          `${API_URL}/department/all`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem("token")}`,

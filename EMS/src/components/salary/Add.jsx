@@ -1,7 +1,7 @@
-
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import { API_URL } from "../../config";
 
 const Add = () => {
   const navigate = useNavigate();
@@ -24,14 +24,11 @@ const Add = () => {
   useEffect(() => {
     const fetchEmployees = async () => {
       try {
-        const response = await axios.get(
-          "http://localhost:5000/api/employee",
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          }
-        );
+        const response = await axios.get(`${API_URL}/employee`, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
 
         if (response.data.success) {
           setEmployees(response.data.employees || []);
@@ -73,7 +70,7 @@ const Add = () => {
       setLoading(true);
 
       const response = await axios.post(
-        "http://localhost:5000/api/salary/add",
+        `${API_URL}/salary/add`,
         {
           employeeId: salary.employeeId,
           basicSalary: basic,
@@ -95,8 +92,8 @@ const Add = () => {
     } catch (err) {
       setError(
         err.response?.data?.error ||
-        err.response?.data?.message ||
-        "Unable to add salary."
+          err.response?.data?.message ||
+          "Unable to add salary."
       );
     } finally {
       setLoading(false);

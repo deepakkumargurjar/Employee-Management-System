@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { useAuth } from "../../context/authContext";
+import { API_URL, SERVER_URL } from "../../config";
 import {
   FaUserCircle,
   FaEnvelope,
@@ -47,7 +48,7 @@ const Profile = () => {
       setLoading(true);
 
       const response = await axios.put(
-        "http://localhost:5000/api/auth/update-profile",
+        `${API_URL}/auth/update-profile`,
         {
           name,
           email,
@@ -81,8 +82,6 @@ const Profile = () => {
 
   return (
     <div className="space-y-6">
-
-      {/* Header */}
       <div>
         <h2 className="text-2xl font-bold text-gray-800">
           My Profile
@@ -93,17 +92,13 @@ const Profile = () => {
         </p>
       </div>
 
-      {/* Profile Card */}
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-
-        {/* Profile Header */}
         <div className="bg-[#101C35] p-6 sm:p-8">
           <div className="flex flex-col sm:flex-row items-center gap-5">
-
             <div className="w-24 h-24 rounded-full bg-teal-500 flex items-center justify-center overflow-hidden border-4 border-white/20">
               {user?.profileImage ? (
                 <img
-                  src={`http://localhost:5000/${user.profileImage.replace(/^\//, "")}`}
+                  src={`${SERVER_URL}/${user.profileImage.replace(/^\//, "")}`}
                   alt="Profile"
                   className="w-full h-full object-cover"
                 />
@@ -125,13 +120,10 @@ const Profile = () => {
                 {user?.role}
               </span>
             </div>
-
           </div>
         </div>
 
-        {/* Profile Form */}
         <form onSubmit={handleSubmit} className="p-5 sm:p-8">
-
           <h3 className="text-lg font-bold text-gray-800 mb-6">
             Personal Information
           </h3>
@@ -149,8 +141,6 @@ const Profile = () => {
           )}
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-
-            {/* Name */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
                 Full Name
@@ -170,7 +160,6 @@ const Profile = () => {
               </div>
             </div>
 
-            {/* Email */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
                 Email Address
@@ -189,12 +178,9 @@ const Profile = () => {
                 />
               </div>
             </div>
-
           </div>
 
-          {/* Password Section */}
           <div className="border-t border-gray-100 mt-8 pt-7">
-
             <h3 className="text-lg font-bold text-gray-800 mb-2">
               Change Password
             </h3>
@@ -204,8 +190,6 @@ const Profile = () => {
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-
-              {/* New Password */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   New Password
@@ -224,7 +208,6 @@ const Profile = () => {
                 </div>
               </div>
 
-              {/* Confirm Password */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Confirm New Password
@@ -242,11 +225,9 @@ const Profile = () => {
                   />
                 </div>
               </div>
-
             </div>
           </div>
 
-          {/* Account Information */}
           <div className="border-t border-gray-100 mt-8 pt-6">
             <p className="text-sm text-gray-500">
               Account Role
@@ -257,7 +238,6 @@ const Profile = () => {
             </p>
           </div>
 
-          {/* Submit */}
           <div className="mt-8 flex justify-end">
             <button
               type="submit"
@@ -265,11 +245,9 @@ const Profile = () => {
               className="flex items-center justify-center gap-2 bg-teal-600 hover:bg-teal-700 text-white px-6 py-3 rounded-lg font-medium transition disabled:opacity-50"
             >
               <FaSave />
-
               {loading ? "Saving..." : "Save Changes"}
             </button>
           </div>
-
         </form>
       </div>
     </div>

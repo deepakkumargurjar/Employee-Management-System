@@ -1,10 +1,8 @@
-
 import React from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { FaEdit, FaTrash } from "react-icons/fa";
-
-const API_URL = "http://localhost:5000/api";
+import { API_URL } from "../config";
 
 export const columns = [
   {

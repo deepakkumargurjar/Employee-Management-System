@@ -9,6 +9,7 @@ import {
   FaCheckCircle,
   FaTimesCircle,
 } from "react-icons/fa";
+import { API_URL } from "../../config";
 
 const Attendance = () => {
   const [attendance, setAttendance] = useState([]);
@@ -23,7 +24,7 @@ const Attendance = () => {
       setError("");
 
       const response = await axios.get(
-        "http://localhost:5000/api/attendance/all",
+        `${API_URL}/attendance/all`,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -92,7 +93,6 @@ const Attendance = () => {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
       <div>
         <h2 className="text-2xl font-bold text-gray-800">
           Attendance Management
@@ -103,7 +103,6 @@ const Attendance = () => {
         </p>
       </div>
 
-      {/* Statistics */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
         <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-100 flex items-center gap-4">
           <div className="bg-blue-100 text-blue-600 p-4 rounded-xl">
@@ -145,10 +144,8 @@ const Attendance = () => {
         </div>
       </div>
 
-      {/* Attendance Table */}
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4 sm:p-5">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
-          {/* Search */}
           <div className="relative w-full lg:max-w-sm">
             <FaSearch className="absolute left-3 top-4 text-gray-400" />
 
@@ -161,7 +158,6 @@ const Attendance = () => {
             />
           </div>
 
-          {/* Date Filter */}
           <div className="flex flex-col sm:flex-row gap-3">
             <div className="relative">
               <FaCalendarAlt className="absolute left-3 top-4 text-gray-400" />
@@ -183,14 +179,12 @@ const Attendance = () => {
           </div>
         </div>
 
-        {/* Error */}
         {error && (
           <p className="text-red-600 bg-red-50 p-3 rounded-lg mb-4">
             {error}
           </p>
         )}
 
-        {/* Loading */}
         {loading ? (
           <div className="text-center py-10 text-gray-500">
             Loading attendance records...

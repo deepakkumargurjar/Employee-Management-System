@@ -1,9 +1,9 @@
-
 import React, { useEffect, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import axios from "axios";
 import { useAuth } from "../context/authContext";
 import Sidebar from "../components/HRDashboard/Sidebar";
+import { API_URL } from "../config";
 
 import {
   FaUsers,
@@ -46,13 +46,12 @@ const HRDashboard = () => {
         ].join("-");
 
         const results = await Promise.allSettled([
-          axios.get("http://localhost:5000/api/hr/employees", { headers }),
-          axios.get(
-            `http://localhost:5000/api/attendance/all?date=${todayDate}`,
-            { headers }
-          ),
-          axios.get("http://localhost:5000/api/leave", { headers }),
-          axios.get("http://localhost:5000/api/hr/departments", { headers }),
+          axios.get(`${API_URL}/hr/employees`, { headers }),
+          axios.get(`${API_URL}/attendance/all?date=${todayDate}`, {
+            headers,
+          }),
+          axios.get(`${API_URL}/leave`, { headers }),
+          axios.get(`${API_URL}/hr/departments`, { headers }),
         ]);
 
         const getArray = (result, keys) => {
@@ -75,7 +74,6 @@ const HRDashboard = () => {
         setAttendance(getArray(results[1], ["attendance", "records", "data"]));
         setLeaves(getArray(results[2], ["leaves", "data"]));
         setDepartments(getArray(results[3], ["departments", "data"]));
-
       } catch (error) {
         console.error("HR Dashboard Error:", error);
       } finally {
@@ -148,7 +146,6 @@ const HRDashboard = () => {
       <Sidebar />
 
       <main className="min-h-screen md:ml-64">
-        {/* Navbar */}
         <header className="h-20 bg-white shadow-sm flex items-center justify-between pl-16 pr-4 sm:pl-20 sm:pr-8 md:px-8">
           <div>
             <h2 className="text-xl font-bold text-gray-800">
@@ -174,14 +171,11 @@ const HRDashboard = () => {
                 {user?.name || "HR Manager"}
               </p>
 
-              <p className="text-xs text-gray-500">
-                HR Manager
-              </p>
+              <p className="text-xs text-gray-500">HR Manager</p>
             </div>
           </div>
         </header>
 
-        {/* Main Content */}
         <section className="p-4 sm:p-8">
           {isDashboardHome ? (
             <>
@@ -195,7 +189,6 @@ const HRDashboard = () => {
                 </p>
               </div>
 
-              {/* Statistics Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
                 {stats.map((item, index) => (
                   <div
@@ -219,7 +212,9 @@ const HRDashboard = () => {
                         )}
                       </div>
 
-                      <div className={`w-12 h-12 shrink-0 rounded-xl flex items-center justify-center text-xl ${item.color}`}>
+                      <div
+                        className={`w-12 h-12 shrink-0 rounded-xl flex items-center justify-center text-xl ${item.color}`}
+                      >
                         {item.icon}
                       </div>
                     </div>
@@ -227,10 +222,7 @@ const HRDashboard = () => {
                 ))}
               </div>
 
-              {/* Dashboard Sections */}
               <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 mt-8">
-
-                {/* Recent Activity */}
                 <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
                   <h3 className="text-lg font-bold text-gray-800 mb-5">
                     Recent Activity
@@ -247,11 +239,13 @@ const HRDashboard = () => {
                           key={activity.id || index}
                           className="flex items-start gap-3 border-b border-gray-100 pb-4 last:border-0"
                         >
-                          <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${
-                            activity.type === "attendance"
-                              ? "bg-green-100 text-green-600"
-                              : "bg-orange-100 text-orange-600"
-                          }`}>
+                          <div
+                            className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${
+                              activity.type === "attendance"
+                                ? "bg-green-100 text-green-600"
+                                : "bg-orange-100 text-orange-600"
+                            }`}
+                          >
                             {activity.type === "attendance" ? (
                               <FaCalendarCheck />
                             ) : (
@@ -287,7 +281,6 @@ const HRDashboard = () => {
                   )}
                 </div>
 
-                {/* HR Overview */}
                 <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
                   <h3 className="text-lg font-bold text-gray-800 mb-5">
                     HR Overview
@@ -368,7 +361,6 @@ const HRDashboard = () => {
                     </div>
                   )}
                 </div>
-
               </div>
             </>
           ) : (

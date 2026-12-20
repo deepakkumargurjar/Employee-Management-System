@@ -4,6 +4,7 @@ import axios from "axios";
 import * as XLSX from "xlsx";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
+import { API_URL } from "../../config";
 
 const MonthlyReport = () => {
   const currentDate = new Date();
@@ -21,7 +22,6 @@ const MonthlyReport = () => {
     "September", "October", "November", "December"
   ];
 
-  // Fetch Monthly Attendance Report
   const fetchReport = async () => {
     try {
       setLoading(true);
@@ -29,7 +29,7 @@ const MonthlyReport = () => {
       const token = localStorage.getItem("token");
 
       const response = await axios.get(
-        `http://localhost:5000/api/attendance/monthly-report?month=${month}&year=${year}`,
+        `${API_URL}/attendance/monthly-report?month=${month}&year=${year}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -57,7 +57,6 @@ const MonthlyReport = () => {
     fetchReport();
   }, [month, year]);
 
-  // Export to Excel
   const exportToExcel = () => {
     if (report.length === 0) {
       alert("No attendance data available to export");
@@ -76,7 +75,6 @@ const MonthlyReport = () => {
     }));
 
     const worksheet = XLSX.utils.json_to_sheet(excelData);
-
     const workbook = XLSX.utils.book_new();
 
     XLSX.utils.book_append_sheet(
@@ -91,7 +89,6 @@ const MonthlyReport = () => {
     );
   };
 
-  // Export to PDF
   const exportToPDF = () => {
     if (report.length === 0) {
       alert("No attendance data available to export");
@@ -99,7 +96,6 @@ const MonthlyReport = () => {
     }
 
     const doc = new jsPDF("landscape");
-
     const selectedMonth = months[month - 1];
 
     doc.setFontSize(18);
@@ -150,8 +146,6 @@ const MonthlyReport = () => {
 
   return (
     <div className="p-4 md:p-6">
-
-      {/* Header */}
       <div className="flex flex-col lg:flex-row justify-between gap-4 mb-6">
         <div>
           <h1 className="text-2xl font-bold text-gray-800">
@@ -164,8 +158,6 @@ const MonthlyReport = () => {
         </div>
 
         <div className="flex flex-wrap gap-3">
-
-          {/* Month */}
           <select
             value={month}
             onChange={(e) => setMonth(Number(e.target.value))}
@@ -178,7 +170,6 @@ const MonthlyReport = () => {
             ))}
           </select>
 
-          {/* Year */}
           <select
             value={year}
             onChange={(e) => setYear(Number(e.target.value))}
@@ -196,7 +187,6 @@ const MonthlyReport = () => {
             })}
           </select>
 
-          {/* Excel Button */}
           <button
             onClick={exportToExcel}
             disabled={loading || report.length === 0}
@@ -205,7 +195,6 @@ const MonthlyReport = () => {
             Download Excel
           </button>
 
-          {/* PDF Button */}
           <button
             onClick={exportToPDF}
             disabled={loading || report.length === 0}
@@ -213,13 +202,10 @@ const MonthlyReport = () => {
           >
             Download PDF
           </button>
-
         </div>
       </div>
 
-      {/* Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-
         <div className="bg-white p-5 rounded-lg shadow">
           <p className="text-gray-500">Total Employees</p>
           <h2 className="text-3xl font-bold text-gray-800 mt-2">
@@ -233,13 +219,10 @@ const MonthlyReport = () => {
             {totalRecords}
           </h2>
         </div>
-
       </div>
 
-      {/* Report Table */}
       <div className="bg-white rounded-lg shadow overflow-x-auto">
         <table className="w-full text-left">
-
           <thead className="bg-gray-800 text-white">
             <tr>
               <th className="p-4">S.No</th>
@@ -290,10 +273,8 @@ const MonthlyReport = () => {
               </tr>
             )}
           </tbody>
-
         </table>
       </div>
-
     </div>
   );
 };

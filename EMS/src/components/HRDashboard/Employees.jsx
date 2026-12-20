@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { FaSearch, FaUsers } from "react-icons/fa";
+import { API_URL, SERVER_URL } from "../../config";
 
 const Employees = () => {
   const [employees, setEmployees] = useState([]);
@@ -13,7 +14,7 @@ const Employees = () => {
     const fetchEmployees = async () => {
       try {
         const response = await axios.get(
-          "http://localhost:5000/api/hr/employees",
+          `${API_URL}/hr/employees`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -125,7 +126,7 @@ const Employees = () => {
                       <div className="flex items-center gap-3">
                         {emp.userId?.profileImage ? (
                           <img
-                            src={`http://localhost:5000/uploads/${emp.userId.profileImage}`}
+                            src={`${SERVER_URL}/uploads/${emp.userId.profileImage}`}
                             alt={emp.userId?.name || "Employee"}
                             className="w-10 h-10 rounded-full object-cover"
                           />

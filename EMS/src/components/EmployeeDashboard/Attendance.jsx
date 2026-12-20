@@ -1,8 +1,9 @@
 
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import { API_URL } from "../../config";
 
-const API_URL = "http://localhost:5000/api/attendance";
+const ATTENDANCE_API_URL = `${API_URL}/attendance`;
 
 const Attendance = () => {
   const [currentTime, setCurrentTime] = useState(new Date());
@@ -12,7 +13,6 @@ const Attendance = () => {
 
   const token = localStorage.getItem("token");
 
-  // Local date in YYYY-MM-DD format
   const getTodayDate = () => {
     const date = new Date();
 
@@ -25,7 +25,6 @@ const Attendance = () => {
 
   const today = getTodayDate();
 
-  // Live clock
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentTime(new Date());
@@ -34,11 +33,10 @@ const Attendance = () => {
     return () => clearInterval(timer);
   }, []);
 
-  // Fetch employee attendance
   const fetchAttendance = async () => {
     try {
       const response = await axios.get(
-        `${API_URL}/my-attendance`,
+        `${ATTENDANCE_API_URL}/my-attendance`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -64,18 +62,16 @@ const Attendance = () => {
     fetchAttendance();
   }, []);
 
-  // Today's attendance
   const todayAttendance = attendance.find(
     (item) => item.date === today
   );
 
-  // Check In
   const handleCheckIn = async () => {
     try {
       setButtonLoading(true);
 
       const response = await axios.post(
-        `${API_URL}/check-in`,
+        `${ATTENDANCE_API_URL}/check-in`,
         {},
         {
           headers: {
@@ -97,13 +93,12 @@ const Attendance = () => {
     }
   };
 
-  // Check Out
   const handleCheckOut = async () => {
     try {
       setButtonLoading(true);
 
       const response = await axios.post(
-        `${API_URL}/check-out`,
+        `${ATTENDANCE_API_URL}/check-out`,
         {},
         {
           headers: {
@@ -125,7 +120,6 @@ const Attendance = () => {
     }
   };
 
-  // Format time
   const formatTime = (time) => {
     if (!time) return "--";
 
@@ -139,8 +133,6 @@ const Attendance = () => {
 
   return (
     <div className="space-y-6">
-
-      {/* Heading */}
       <div>
         <h1 className="text-2xl font-bold text-gray-800">
           My Attendance
@@ -151,7 +143,6 @@ const Attendance = () => {
         </p>
       </div>
 
-      {/* Live Clock */}
       <div className="bg-teal-600 text-white rounded-xl p-6 shadow">
         <p className="text-teal-100">
           Today's Date
@@ -180,16 +171,12 @@ const Attendance = () => {
         </p>
       </div>
 
-      {/* Today's Attendance */}
       <div className="bg-white rounded-xl shadow p-6">
-
         <h2 className="text-xl font-bold text-gray-800 mb-5">
           Today's Attendance
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-
-          {/* Check In */}
           <div className="border rounded-lg p-5">
             <p className="text-gray-500">
               Check In Time
@@ -200,7 +187,6 @@ const Attendance = () => {
             </h2>
           </div>
 
-          {/* Check Out */}
           <div className="border rounded-lg p-5">
             <p className="text-gray-500">
               Check Out Time
@@ -210,10 +196,8 @@ const Attendance = () => {
               {formatTime(todayAttendance?.checkOut)}
             </h2>
           </div>
-
         </div>
 
-        {/* Status */}
         <div className="mt-5">
           <p className="text-gray-500 mb-2">
             Attendance Status
@@ -224,9 +208,7 @@ const Attendance = () => {
           </span>
         </div>
 
-        {/* Buttons */}
         <div className="flex flex-wrap gap-4 mt-6">
-
           <button
             onClick={handleCheckIn}
             disabled={
@@ -251,14 +233,10 @@ const Attendance = () => {
           >
             {buttonLoading ? "Please Wait..." : "Check Out"}
           </button>
-
         </div>
-
       </div>
 
-      {/* Attendance History */}
       <div className="bg-white rounded-xl shadow overflow-hidden">
-
         <div className="p-5 border-b">
           <h2 className="text-xl font-bold text-gray-800">
             Attendance History
@@ -266,9 +244,7 @@ const Attendance = () => {
         </div>
 
         <div className="overflow-x-auto">
-
           <table className="w-full text-left">
-
             <thead className="bg-gray-800 text-white">
               <tr>
                 <th className="p-4">S.No</th>
@@ -326,12 +302,9 @@ const Attendance = () => {
                 </tr>
               )}
             </tbody>
-
           </table>
-
         </div>
       </div>
-
     </div>
   );
 };

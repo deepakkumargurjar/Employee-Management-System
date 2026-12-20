@@ -1,4 +1,3 @@
-
 import React, {
   createContext,
   useContext,
@@ -7,6 +6,7 @@ import React, {
 } from "react";
 
 import axios from "axios";
+import { API_URL } from "../config";
 
 const AuthContext = createContext();
 
@@ -25,14 +25,11 @@ export const AuthProvider = ({ children }) => {
       }
 
       try {
-        const response = await axios.get(
-          "http://localhost:5000/api/auth/verify",
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          }
-        );
+        const response = await axios.get(`${API_URL}/auth/verify`, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
 
         if (response.data.success) {
           setUser(response.data.user);
@@ -52,12 +49,10 @@ export const AuthProvider = ({ children }) => {
     verifyUser();
   }, []);
 
-  // Login
   const login = (userData) => {
     setUser(userData);
   };
 
-  // Update User Data
   const updateUser = (updatedUser) => {
     setUser((prevUser) => ({
       ...prevUser,
@@ -65,7 +60,6 @@ export const AuthProvider = ({ children }) => {
     }));
   };
 
-  // Logout
   const logout = () => {
     localStorage.removeItem("token");
     setUser(null);

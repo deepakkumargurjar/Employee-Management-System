@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { FaSearch, FaCheck, FaTimes } from "react-icons/fa";
+import { API_URL } from "../../config";
 
 const Table = () => {
   const [leaves, setLeaves] = useState([]);
@@ -14,13 +15,12 @@ const Table = () => {
 
   const token = localStorage.getItem("token");
 
-  // Fetch all leaves
   const fetchLeaves = async () => {
     try {
       setError("");
 
       const response = await axios.get(
-        "http://localhost:5000/api/leave",
+        `${API_URL}/leave`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -44,7 +44,6 @@ const Table = () => {
     fetchLeaves();
   }, []);
 
-  // Approve or Reject Leave
   const updateStatus = async (leaveId, status) => {
     const confirmed = window.confirm(
       `Are you sure you want to ${status.toLowerCase()} this leave request?`
@@ -58,7 +57,7 @@ const Table = () => {
       setSuccess("");
 
       const response = await axios.put(
-        `http://localhost:5000/api/leave/${leaveId}/status`,
+        `${API_URL}/leave/${leaveId}/status`,
         { status },
         {
           headers: {
@@ -87,7 +86,6 @@ const Table = () => {
     }
   };
 
-  // Search and filter
   const filteredLeaves = leaves.filter((leave) => {
     const employee = leave.employeeId?.userId || {};
     const employeeName = employee.name || leave.name || "";
@@ -111,7 +109,6 @@ const Table = () => {
     return matchesSearch && matchesStatus;
   });
 
-  // Status styling
   const getStatusStyle = (status) => {
     switch (status) {
       case "Approved":
@@ -127,8 +124,6 @@ const Table = () => {
 
   return (
     <div className="space-y-6">
-
-      {/* Header */}
       <div>
         <h2 className="text-2xl font-bold text-gray-800">
           Leave Management
@@ -140,10 +135,7 @@ const Table = () => {
       </div>
 
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4">
-
-        {/* Search and Filter */}
         <div className="flex flex-col md:flex-row gap-4 mb-5">
-
           <div className="relative flex-1">
             <FaSearch className="absolute left-3 top-4 text-gray-400" />
 
@@ -166,10 +158,8 @@ const Table = () => {
             <option value="Approved">Approved</option>
             <option value="Rejected">Rejected</option>
           </select>
-
         </div>
 
-        {/* Messages */}
         {error && (
           <p className="bg-red-50 text-red-600 p-3 rounded-lg mb-4">
             {error}
@@ -182,7 +172,6 @@ const Table = () => {
           </p>
         )}
 
-        {/* Loading */}
         {loading ? (
           <p className="text-gray-500 py-6">
             Loading leave requests...
@@ -192,15 +181,10 @@ const Table = () => {
             No leave requests found.
           </p>
         ) : (
-
-          /* Leave Table */
           <div className="overflow-x-auto">
-
             <table className="w-full min-w-[1100px] text-left">
-
               <thead>
                 <tr className="bg-gray-50 text-gray-600 text-sm">
-
                   <th className="p-4">Employee</th>
                   <th className="p-4">Employee ID</th>
                   <th className="p-4">Department</th>
@@ -209,7 +193,6 @@ const Table = () => {
                   <th className="p-4">End Date</th>
                   <th className="p-4">Status</th>
                   <th className="p-4">Actions</th>
-
                 </tr>
               </thead>
 
@@ -223,7 +206,6 @@ const Table = () => {
                       key={leave._id}
                       className="border-t hover:bg-gray-50"
                     >
-
                       <td className="p-4 font-medium text-gray-800">
                         {employee.name || leave.name || "N/A"}
                       </td>
@@ -254,7 +236,6 @@ const Table = () => {
                           : "N/A"}
                       </td>
 
-                      {/* Status */}
                       <td className="p-4">
                         <span
                           className={`inline-block px-3 py-1 rounded-full text-xs font-semibold ${getStatusStyle(
@@ -265,12 +246,9 @@ const Table = () => {
                         </span>
                       </td>
 
-                      {/* Actions */}
                       <td className="p-4">
-
                         {leave.status === "Pending" && (
                           <div className="flex items-center gap-2">
-
                             <button
                               onClick={() =>
                                 updateStatus(leave._id, "Approved")
@@ -292,7 +270,6 @@ const Table = () => {
                               <FaTimes />
                               Reject
                             </button>
-
                           </div>
                         )}
 
@@ -301,19 +278,14 @@ const Table = () => {
                             Action completed
                           </span>
                         )}
-
                       </td>
-
                     </tr>
                   );
                 })}
               </tbody>
-
             </table>
-
           </div>
         )}
-
       </div>
     </div>
   );

@@ -1,8 +1,8 @@
-
 import React, { useEffect, useMemo, useState } from "react";
 import axios from "axios";
 import { useParams } from "react-router-dom";
 import { FaSearch, FaFilePdf } from "react-icons/fa";
+import { API_URL } from "../../config";
 
 const View = () => {
   const { id } = useParams();
@@ -19,14 +19,11 @@ const View = () => {
         setLoading(true);
         setError("");
 
-        const response = await axios.get(
-          `http://localhost:5000/api/salary/${id}`,
-          {
-            headers: {
-              Authorization: `Bearer ${localStorage.getItem("token")}`,
-            },
-          }
-        );
+        const response = await axios.get(`${API_URL}/salary/${id}`, {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
+          },
+        });
 
         if (response.data.success) {
           const result = response.data.salaries || response.data.salary;
@@ -37,8 +34,7 @@ const View = () => {
         }
       } catch (err) {
         setError(
-          err.response?.data?.message ||
-          "Unable to load salary details."
+          err.response?.data?.message || "Unable to load salary details."
         );
       } finally {
         setLoading(false);
@@ -78,13 +74,12 @@ const View = () => {
     return `₹${Number(amount || 0).toLocaleString("en-IN")}`;
   };
 
-  // Download or Generate Salary Slip PDF
   const downloadSalarySlip = async (salaryId) => {
     try {
       setDownloadingId(salaryId);
 
       const response = await axios.get(
-        `http://localhost:5000/api/salary/slip/${salaryId}`,
+        `${API_URL}/salary/slip/${salaryId}`,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -108,7 +103,6 @@ const View = () => {
       link.remove();
 
       window.URL.revokeObjectURL(url);
-
     } catch (err) {
       console.error("Salary Slip Download Error:", err);
 
@@ -116,12 +110,10 @@ const View = () => {
 
       if (err.response?.data instanceof Blob) {
         try {
-          const errorData = JSON.parse(
-            await err.response.data.text()
-          );
+          const errorData = JSON.parse(await err.response.data.text());
           message = errorData.message || message;
         } catch {
-          // Keep default error message
+          message = "Unable to download salary slip.";
         }
       }
 
@@ -134,9 +126,7 @@ const View = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-gray-800">
-          Salary Details
-        </h2>
+        <h2 className="text-2xl font-bold text-gray-800">Salary Details</h2>
 
         <p className="text-gray-500 mt-1">
           View employee salary records and payment details.
@@ -163,9 +153,7 @@ const View = () => {
         )}
 
         {loading ? (
-          <p className="text-gray-500 py-6">
-            Loading salary details...
-          </p>
+          <p className="text-gray-500 py-6">Loading salary details...</p>
         ) : filteredSalaries.length === 0 ? (
           <p className="text-gray-500 py-6 text-center">
             No salary records found.
@@ -195,9 +183,7 @@ const View = () => {
                       key={salary._id}
                       className="border-t hover:bg-gray-50"
                     >
-                      <td className="p-4 text-gray-600">
-                        {index + 1}
-                      </td>
+                      <td className="p-4 text-gray-600">{index + 1}</td>
 
                       <td className="p-4 font-medium text-gray-800">
                         {typeof employee === "object"
@@ -227,14 +213,11 @@ const View = () => {
 
                       <td className="p-4">
                         <button
-                          onClick={() =>
-                            downloadSalarySlip(salary._id)
-                          }
+                          onClick={() => downloadSalarySlip(salary._id)}
                           disabled={downloadingId === salary._id}
                           className="flex items-center gap-2 bg-red-600 hover:bg-red-700 disabled:bg-gray-400 text-white px-3 py-2 rounded-lg text-sm transition whitespace-nowrap"
                         >
                           <FaFilePdf />
-
                           {downloadingId === salary._id
                             ? "Generating PDF..."
                             : "Download PDF"}

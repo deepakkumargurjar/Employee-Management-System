@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { Link, useParams } from "react-router-dom";
+import { API_URL, SERVER_URL } from "../../config";
 
 const View = () => {
   const { id } = useParams();
@@ -14,7 +15,7 @@ const View = () => {
     const fetchEmployee = async () => {
       try {
         const response = await axios.get(
-          `http://localhost:5000/api/employee/${id}`,
+          `${API_URL}/employee/${id}`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -66,7 +67,7 @@ const View = () => {
       <div className="flex flex-col sm:flex-row items-center gap-5 border-b pb-6 mb-6">
         {employee.userId?.profileImage ? (
           <img
-            src={`http://localhost:5000/uploads/${employee.userId.profileImage}`}
+            src={`${SERVER_URL}/uploads/${employee.userId.profileImage}`}
             alt={employee.userId?.name}
             className="w-24 h-24 rounded-full object-cover"
           />

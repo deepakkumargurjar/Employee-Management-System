@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import { API_URL } from "../../config";
 
 const AddDepartment = () => {
   const [department, setDepartment] = useState({
@@ -10,7 +11,6 @@ const AddDepartment = () => {
 
   const navigate = useNavigate();
 
-  
   const handleChange = (e) => {
     const { name, value } = e.target;
     setDepartment({
@@ -19,20 +19,25 @@ const AddDepartment = () => {
     });
   };
 
-  
   const handleSubmit = async (e) => {
-    e.preventDefault()
+    e.preventDefault();
+
     try {
-      const response = await axios.post("http://localhost:5000/api/department/add", department, {
-        headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }
-    }
-);
-    if(response.data.success){
+      const response = await axios.post(
+        `${API_URL}/department/add`,
+        department,
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("token")}`
+          }
+        }
+      );
+
+      if (response.data.success) {
         navigate("/admin-dashboard/departments");
-    }
- } catch (error) {
-    //   if (error.response && !error.response.data.success) {
-    if(error.response?.data?.error){
+      }
+    } catch (error) {
+      if (error.response?.data?.error) {
         alert(error.response.data.error);
       }
     }
@@ -43,7 +48,6 @@ const AddDepartment = () => {
       <h2 className="text-2xl font-bold mb-6">Add New Department</h2>
 
       <form onSubmit={handleSubmit}>
-       
         <div>
           <label
             htmlFor="dep_name"
@@ -54,7 +58,6 @@ const AddDepartment = () => {
           <input
             type="text"
             name="dep_name"
-            // value={department.dep_name}
             onChange={handleChange}
             placeholder="Department Name"
             className="mt-1 w-full p-2 border border-gray-300 rounded-md"
@@ -62,7 +65,6 @@ const AddDepartment = () => {
           />
         </div>
 
-        {/* Description */}
         <div className="mt-3">
           <label
             htmlFor="description"
@@ -72,14 +74,13 @@ const AddDepartment = () => {
           </label>
           <textarea
             name="description"
-            // value={department.description}
-            placeholder="Description" onChange={handleChange}
+            placeholder="Description"
+            onChange={handleChange}
             className="mt-1 p-2 block w-full border border-gray-300 rounded-md"
             rows="4"
           />
         </div>
 
-        {/* Submit */}
         <button
           type="submit"
           className="w-full mt-6 bg-teal-600 hover:bg-teal-700 text-white font-bold py-2 px-4 rounded"

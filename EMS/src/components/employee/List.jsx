@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
@@ -9,6 +8,7 @@ import {
   FaSearch,
   FaTrash,
 } from "react-icons/fa";
+import { API_URL, SERVER_URL } from "../../config";
 
 const List = () => {
   const [employees, setEmployees] = useState([]);
@@ -22,7 +22,7 @@ const List = () => {
     const fetchEmployees = async () => {
       try {
         const response = await axios.get(
-          "http://localhost:5000/api/employee",
+          `${API_URL}/employee`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -56,7 +56,7 @@ const List = () => {
       setSuccess("");
 
       const response = await axios.delete(
-        `http://localhost:5000/api/employee/${id}`,
+        `${API_URL}/employee/${id}`,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -155,7 +155,7 @@ const List = () => {
                       <div className="flex items-center gap-3">
                         {emp.userId?.profileImage ? (
                           <img
-                            src={`http://localhost:5000/uploads/${emp.userId.profileImage}`}
+                            src={`${SERVER_URL}/uploads/${emp.userId.profileImage}`}
                             alt={emp.userId.name}
                             className="w-10 h-10 rounded-full object-cover"
                           />

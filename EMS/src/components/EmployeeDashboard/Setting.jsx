@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import { API_URL } from "../../config";
 
 const Setting = () => {
   const navigate = useNavigate();
@@ -45,7 +46,7 @@ const Setting = () => {
 
     try {
       const response = await axios.put(
-        "http://localhost:5000/api/setting/change-password",
+        `${API_URL}/setting/change-password`,
         {
           oldPassword: setting.oldPassword,
           newPassword: setting.newPassword,

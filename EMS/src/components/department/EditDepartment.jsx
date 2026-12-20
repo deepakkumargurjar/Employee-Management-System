@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { useNavigate, useParams } from "react-router-dom";
+import { API_URL } from "../../config";
 
 const EditDepartment = () => {
   const { id } = useParams();
@@ -11,10 +12,14 @@ const EditDepartment = () => {
   useEffect(() => {
     const fetchDepartments = async () => {
       setDepLoading(true);
+
       try {
-        const res = await axios.get(`http://localhost:5000/api/department/${id}`, {
-          headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+        const res = await axios.get(`${API_URL}/department/${id}`, {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
+          },
         });
+
         if (res.data && res.data.success && res.data.department) {
           setDepartment(res.data.department);
         }
@@ -32,6 +37,7 @@ const EditDepartment = () => {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
+
     setDepartment({
       ...department,
       [name]: value,
@@ -40,16 +46,18 @@ const EditDepartment = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
     try {
       const response = await axios.put(
-        `http://localhost:5000/api/department/${id}`,
+        `${API_URL}/department/${id}`,
         department,
         {
-          headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
+          },
         }
       );
 
-      // ✅ sirf successful update pe redirect
       if (response.data && response.data.success && response.data.department) {
         navigate("/admin-dashboard/departments");
       }
@@ -76,6 +84,7 @@ const EditDepartment = () => {
               >
                 Department Name
               </label>
+
               <input
                 type="text"
                 name="dep_name"
@@ -94,6 +103,7 @@ const EditDepartment = () => {
               >
                 Description
               </label>
+
               <textarea
                 name="description"
                 value={department?.description || ""}

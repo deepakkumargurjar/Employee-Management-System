@@ -3,6 +3,7 @@ import React, { useEffect, useRef, useState } from "react";
 import axios from "axios";
 import { useSocket } from "../../context/SocketContext";
 import { useAuth } from "../../context/authContext";
+import { API_URL, SERVER_URL } from "../../config";
 
 import {
   FaPaperPlane,
@@ -19,9 +20,6 @@ import {
   FaTrash,
 } from "react-icons/fa";
 
-const API_URL = "http://localhost:5000/api";
-
-// Default profile image
 const DEFAULT_AVATAR =
   "https://cdn-icons-png.flaticon.com/512/149/149071.png";
 
@@ -37,7 +35,6 @@ const Chat = () => {
     Authorization: `Bearer ${token}`,
   };
 
-  // PROFILE IMAGE HELPERS
   const getProfileImage = (profileImage) => {
     if (!profileImage) return DEFAULT_AVATAR;
 
@@ -48,7 +45,7 @@ const Chat = () => {
       return profileImage;
     }
 
-    return `http://localhost:5000/${profileImage.replace(/^\/+/, "")}`;
+    return `${SERVER_URL}/${profileImage.replace(/^\/+/, "")}`;
   };
 
   const handleProfileImageError = (e) => {
@@ -154,7 +151,6 @@ const Chat = () => {
     return isCreator || isAdmin;
   };
 
-  // GROUP PERMISSION UPDATE
   const handlePermissionChange = async (permission, value) => {
     if (!selectedGroup || updatingPermissions) return;
 
@@ -211,7 +207,6 @@ const Chat = () => {
     }
   };
 
-  // DELETE GROUP
   const handleDeleteGroup = async () => {
     if (!selectedGroup || deletingGroup) return;
 
@@ -1595,7 +1590,6 @@ const Chat = () => {
         )}
       </div>
 
-      {/* CREATE GROUP MODAL */}
       {showCreateGroup && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
           <div className="bg-white w-full max-w-md rounded-xl shadow-xl overflow-hidden">
@@ -1747,7 +1741,6 @@ const Chat = () => {
         </div>
       )}
 
-      {/* ADD MEMBERS MODAL */}
       {showAddMembers && selectedGroup && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
           <div className="bg-white w-full max-w-md rounded-xl shadow-xl overflow-hidden">
@@ -1854,7 +1847,6 @@ const Chat = () => {
         </div>
       )}
 
-      {/* GROUP MEMBERS + PERMISSIONS MODAL */}
       {showGroupMembers && selectedGroup && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
           <div className="bg-white w-full max-w-md rounded-xl shadow-xl overflow-hidden">
@@ -1887,7 +1879,6 @@ const Chat = () => {
                 Total Members: {selectedGroup.members?.length || 0}
               </p>
 
-              {/* ONLY GROUP CREATOR CAN SEE THESE SETTINGS */}
               {isSelectedGroupCreator && (
                 <div className="border border-gray-200 rounded-xl p-4 mb-4 bg-gray-50">
                   <div className="mb-3">
@@ -2073,3 +2064,5 @@ const Chat = () => {
 };
 
 export default Chat;
+
+// File: EMS/src/components/chat/Chat.jsx

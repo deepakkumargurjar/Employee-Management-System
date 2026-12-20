@@ -1,7 +1,7 @@
-
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import SummaryCard from "./SummaryCard";
+import { API_URL } from "../../config";
 
 import {
   FaBuilding,
@@ -31,7 +31,7 @@ const AdminSummary = () => {
     const fetchDashboardData = async () => {
       try {
         const response = await axios.get(
-          "http://localhost:5000/api/dashboard/summary",
+          `${API_URL}/dashboard/summary`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem("token")}`,

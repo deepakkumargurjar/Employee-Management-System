@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useAuth } from "../../context/authContext";
+import { API_URL, SERVER_URL } from "../../config";
 
 const Profile = () => {
   const { user } = useAuth();
@@ -11,12 +12,15 @@ const Profile = () => {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    if (!user?._id) return;
+    if (!user?._id) {
+      setLoading(false);
+      return;
+    }
 
     const fetchProfile = async () => {
       try {
         const response = await axios.get(
-          `http://localhost:5000/api/employee/${user._id}`,
+          `${API_URL}/employee/${user._id}`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -72,7 +76,7 @@ const Profile = () => {
       <div className="flex items-center gap-5 border-b pb-6 mb-6">
         {employee.userId?.profileImage ? (
           <img
-            src={`http://localhost:5000/uploads/${employee.userId.profileImage}`}
+            src={`${SERVER_URL}/uploads/${employee.userId.profileImage}`}
             alt="Profile"
             className="w-20 h-20 rounded-full object-cover"
           />

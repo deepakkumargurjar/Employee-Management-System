@@ -4,6 +4,7 @@ import axios from "axios";
 import { Link } from "react-router-dom";
 import { FaPlus, FaSearch } from "react-icons/fa";
 import { useAuth } from "../../context/authContext";
+import { API_URL } from "../../config";
 
 const List = () => {
   const { user } = useAuth();
@@ -14,12 +15,15 @@ const List = () => {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    if (!user?._id) return;
+    if (!user?._id) {
+      setLoading(false);
+      return;
+    }
 
     const fetchLeaves = async () => {
       try {
         const response = await axios.get(
-          `http://localhost:5000/api/leave/${user._id}`,
+          `${API_URL}/leave/${user._id}`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem("token")}`,
